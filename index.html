@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños, María José!</title>
+    <style>
+        /* --- ESTILOS BASE --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más moderna */
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Centra verticalmente en la pantalla */
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px; /* Bordes más suaves */
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.1); /* Sombra más suave y coloreada */
+            text-align: center;
+            /* Preparamos el contenedor para la animación de entrada */
+            opacity: 0;
+            animation: fadeInContainer 0.8s ease-out forwards;
+        }
+
+        /* --- KEYFRAMES PARA ANIMACIONES --- */
+        
+        /* Animación suave para el contenedor principal */
+        @keyframes fadeInContainer {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Animación base para los elementos internos (subida y desaparición) */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- ESTILOS DE ELEMENTOS Y ANIMACIÓN ESCALONADA --- */
+        
+        /* Clase de utilidad para aplicar la animación de entrada */
+        .animate-item {
+            opacity: 0; /* Invisibles al principio */
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        h1 {
+            color: #e91e63;
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            /* Retraso 1: Aparece primero */
+            animation-delay: 0.4s; 
+        }
+
+        .invitation-text {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            /* Retraso 2 */
+            animation-delay: 0.6s;
+        }
+
+        .details {
+            background-color: #fff1f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: left;
+            display: inline-block; /* Para centrar el bloque de texto */
+            /* Retraso 3 */
+            animation-delay: 0.8s;
+        }
+
+        .details p {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .details strong {
+            color: #e91e63;
+        }
+
+        .button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px; /* Botón tipo píldora */
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            transition: all 0.3s ease; /* Transición suave para hover y disabled */
+            
+            /* Retraso 4: El botón aparece al final */
+            animation-delay: 1s; 
+        }
+
+        .button:hover:not(:disabled) {
+            background-color: #c2185b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.5);
+        }
+
+        .button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: scale(0.98);
+        }
+
+        #confirmation {
+            display: none;
+            color: #4caf50;
+            font-weight: bold;
+            margin-top: 25px;
+            font-size: 1.2em;
+            /* Animación rápida cuando aparece */
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="animate-item">¡Feliz Cumpleaños,<br>María José!</h1>
+        
+        <p class="invitation-text animate-item">Queremos celebrar con usted este día tan especial. ¡A comeeeeeer!</p>
+        
+        <div class="details animate-item">
+            <p>🗓 <strong>Fecha:</strong> 27/03/2026</p>
+            <p>📍 <strong>Lugar:</strong> EDIFICIO PELLAS, 3ER PISO</p>
+            <p>⏰ <strong>Hora:</strong> 12:00 PM</p>
+        </div>
+        
+        <br>
+        
+        <button id="btnConfirmar" class="button animate-item" onclick="confirmarAsistencia()">
+            Confirmar Asistencia
+        </button>
+        
+        <p id="confirmation">🎉 ¡Confirmación enviada! Nos vemos. 🎉</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        function confirmarAsistencia() {
+            const btn = document.getElementById("btnConfirmar");
+            const mensaje = document.getElementById("confirmation");
+
+            // 1. Deshabilitar el botón inmediatamente
+            btn.disabled = true;
+            btn.innerText = "Registrando...";
+
+            // REEMPLAZA ESTA URL POR LA QUE COPIASTE DE TU GOOGLE SCRIPT
+            const urlScript = "https://script.google.com/macros/s/AKfycbzbiqZNAExgrsyA7TVzL0rKVuHfxNnliAHc7xNX81DuB-WRioMcEiKayb6WCLR5hQgS5g/exec";
+
+            // 2. Enviar datos a Google Sheets (usando no-cors para evitar bloqueos locales)
+            fetch(urlScript, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ 
+                    mensaje: "María José ha confirmado su asistencia" 
+                })
+            })
+            .then(() => {
+                // 3. Mostrar confirmación visual y lanzar confeti
+                mensaje.style.display = "block";
+                btn.innerText = "¡Listo!";
+                
+                confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    ticks: 300 // El confeti dura un poco más
+                });
+            })
+            .catch(error => {
+                console.error("Error al registrar:", error);
+                // Si falla, permitimos reintentar
+                btn.disabled = false;
+                btn.innerText = "Reintentar Confirmación";
+                alert("Hubo un problema al registrar tu asistencia. Por favor, intenta de nuevo.");
+            });
+        }
+    </script>
+</body>
+</html>
